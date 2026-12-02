@@ -2,6 +2,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import fs from "node:fs";
 import {
+  dashboardSteamSales,
   isDashboardEligibleSubscriber,
   latestRowDate,
   mergeDashboardSubscribers,
@@ -62,9 +63,23 @@ test("recent MailerLite repair uses one bounded row window and includes partiall
 test("sync writes dashboard-critical date and amount columns as typed cells", () => {
   const etl = fs.readFileSync(new URL("../lib/etl.js", import.meta.url), "utf8");
   const db = fs.readFileSync(new URL("../lib/db.js", import.meta.url), "utf8");
-  assert.match(etl, /userEnteredColumns: \["date"\]/);
+  assert.match(etl, /ingestedAt, typedDate: true/);
   assert.match(etl, /"Order Charged Date",[\s\S]*?"Item Price",[\s\S]*?"Charged Amount"/);
   assert.match(etl, /userEnteredColumns: \["created_at"\]/);
   assert.match(db, /const addedRows = await sheet\.addRows\(newRows, \{ raw: true \}\)/);
   assert.match(db, /userEnteredCellUpdates\.push/);
+});
+
+test("Steam dashboard counts each aggregate once and preserves legacy line items", () => {
+  const first = {
+    date: 46352, app_id: 4028830, country: "FR", currency: "EUR", net_revenue: 18,
+    raw: "aggregated across all API pages", ingested_at: "2026-12-02T04:01:23.784Z"
+  };
+  const newer = { ...first, date: "2026-11-26", net_revenue: -6, ingested_at: "2026-12-02T04:01:39.387Z" };
+  const otherApp = { ...first, app_id: "5185460" };
+  const otherCurrency = { ...first, currency: "USD" };
+  const legacy = { ...first, date: "2026-10-25", raw: '{"packageid":1205805}' };
+
+  const result = dashboardSteamSales([newer, first, otherApp, otherCurrency, legacy, legacy]);
+  assert.deepEqual(result.map(row => row.net_revenue), [-6, 18, 18, 18, 18]);
 });

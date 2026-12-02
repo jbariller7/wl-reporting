@@ -51,9 +51,7 @@ test("Steam button, scheduled sync, and dashboards all consume wishlist API data
   const html = fs.readFileSync(new URL("../public/index.html", import.meta.url), "utf8");
 
   assert.match(etl, /IPartnerFinancialsService\/GetAppWishlistReporting\/v001\//);
-  assert.match(etl, /clearDateRange\("steam_wishlist", "date"/);
-  assert.match(etl, /ensureSheetColumns\("steam_wishlist", STEAM_WISHLIST_COLUMNS/);
-  assert.match(etl, /\["date", "app_id", "country"\]/);
+  assert.match(etl, /replaceSheetDates\(\s*"steam_wishlist", STEAM_WISHLIST_COLUMNS, dates, rows/);
   assert.match(db, /'steam_wishlist': 'Steam_Wishlist'/);
   assert.match(handler, /etlSteamData\(range\)/);
   assert.match(cron, /etlSteamData\(range\)/);

@@ -1,5 +1,6 @@
 import { getDoc, readSheetColumns } from "../../lib/db.js";
 import {
+  dashboardSteamSales,
   latestRowDate,
   mergeDashboardSubscribers,
   recentSubscriberRepairWindow
@@ -15,7 +16,7 @@ export const handler = async (event) => {
 
   try {
     const [steam, googlePlay, installs, derivedSubscribers, rawSubscriberDates, firebase] = await Promise.all([
-      readSheetColumns("steam_sales", ["date", "country", "net_revenue"]),
+      readSheetColumns("steam_sales", ["date", "app_id", "country", "currency", "net_revenue", "raw", "ingested_at"], { unbounded: true }),
       readSheetColumns("google_play_sales", [
         "Order Number",
         "Order Charged Date",
@@ -65,7 +66,7 @@ export const handler = async (event) => {
       selectedRows: repairWindow.rowNumbers.length
     } : null;
     const body = JSON.stringify({
-      steam: cleanRows(steam),
+      steam: dashboardSteamSales(steam),
       googlePlay: cleanRows(googlePlay),
       installs: cleanRows(installs),
       firebase: cleanRows(firebase),
