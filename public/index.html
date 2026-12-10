@@ -26,6 +26,8 @@
         /* Hide scrollbar for top nav on mobile */
         .scrollbar-hide::-webkit-scrollbar { display: none; }
         .scrollbar-hide { -ms-overflow-style: none; scrollbar-width: none; }
+        #exclude-beyond[aria-pressed="true"] { background: #1d4ed8; border-color: #1d4ed8; color: white; }
+        #exclude-beyond[aria-pressed="false"] .when-pressed { display: none; }
     </style>
 </head>
 <body class="bg-gray-50 text-gray-800 font-sans min-h-screen overflow-x-hidden">
@@ -81,6 +83,10 @@
                         </div>
                         <div class="dropdown-list absolute z-50 w-full bg-white border rounded shadow-xl max-h-64 overflow-y-auto hidden mt-1"></div>
                     </div>
+                    <button id="exclude-beyond" type="button" aria-pressed="false" onclick="toggleBeyondExclusion(this)"
+                        class="self-start rounded border border-blue-300 bg-white px-3 py-1.5 text-sm font-medium text-blue-700 hover:bg-blue-50">
+                        <span class="when-pressed" aria-hidden="true">✓ </span>Exclude Beyond ad sets
+                    </button>
                 </div>
             </div>
 
@@ -1237,6 +1243,13 @@
         // --- UNIFIED MASTER LOAD ---
 let globalDashboardState = {};
 
+        function toggleBeyondExclusion(button) {
+            const pressed = button.getAttribute('aria-pressed') !== 'true';
+            button.setAttribute('aria-pressed', String(pressed));
+            localStorage.setItem('wl-exclude-beyond', String(pressed));
+            if (GLOBAL_RAW_DATA) refreshAllViews();
+        }
+
         async function refreshAllViews() {
             const btn = document.getElementById('btn-global-load');
             const originalText = btn.innerText;
@@ -1254,7 +1267,13 @@ let globalDashboardState = {};
             
             // Read from new Custom Multiselects
             globalDashboardState.filterSelection = csCountry.getValues();
-            globalDashboardState.excludeAdsets = csAdsets.getValues();
+            const exclusions = new Set(csAdsets.getValues());
+            if (document.getElementById('exclude-beyond').getAttribute('aria-pressed') === 'true') {
+                for (const { value } of csAdsets.options) {
+                    if (/beyond/i.test(value)) exclusions.add(value);
+                }
+            }
+            globalDashboardState.excludeAdsets = [...exclusions];
 
             loadDashboardData(raw);
             loadFunnelData(raw);
@@ -2667,6 +2686,7 @@ const datasets = selectedMetrics.map(key => {
                     
                     loadExcludedDates();
                     loadFunnelTargets();
+                    document.getElementById('exclude-beyond').setAttribute('aria-pressed', String(localStorage.getItem('wl-exclude-beyond') === 'true'));
                     refreshAllViews();
                 } else {
                     localStorage.removeItem('wl-pin');
