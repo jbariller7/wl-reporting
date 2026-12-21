@@ -65,12 +65,19 @@ test("the real dashboard renders pending installs, country rows and a working re
     myChart: null, Chart: function () { this.destroy = () => {}; }, refreshAllViews: () => { refreshes += 1; }
   });
   const source = html.slice(html.indexOf("        function loadDashboardData(raw)"), html.indexOf("        // --- FUNNEL HEALTH & OPTIMIZER TAB LOGIC ---"));
-  vm.runInContext(source, context);
+  context.monthlyPlatformEur = value => value;
+  const iosCode = html.slice(html.indexOf("        function forEachIOSRevenue"), html.indexOf("        function forEachGooglePlayRevenue"));
+  const latest = html.slice(html.indexOf("        function latestDataDate"), html.indexOf("        function buildOptimizerMarketRows"));
+  vm.runInContext(iosCode + latest + source, context);
   context.raw = {
     meta: [{ date: "2026-10-22", country: "FR", spend: 5, impressions: 10, clicks: 1 }],
+    ios: [{date:"2026-10-22", country:"FR", paid_units:2, downloads:7, net_proceeds:20, proceeds_currency:"EUR"},
+          {date:"2026-10-22", country:"US", paid_units:1, downloads:4, net_proceeds:50, proceeds_currency:"EUR"}],
     mailerlite: [], steamWishlist: [], installs: rows, steam: [], stripe: [], paypal: [], telemetry: []
   };
   vm.runInContext("loadDashboardData(raw)", context);
+  assert.equal(state.totalNet, 17.5);
+  assert.match(state.iosSummary, /2 net paid units · 7 downloads/);
   assert.equal(element("kpi-installs").innerText, "Pending");
   assert.match(element("kpi-installs-through").innerText, /not reported yet.*2026-10-19/);
   assert.match(element("kpi-installs-latest").innerText, /^9 installs.*2026-10-13 to 2026-10-19/);
@@ -83,6 +90,8 @@ test("the real dashboard renders pending installs, country rows and a working re
   state.startDate = "2026-10-13";
   state.endDate = "2026-10-19";
   vm.runInContext("loadDashboardData(raw)", context);
+  assert.equal(state.totalNet, 0);
+  assert.match(state.iosSummary, /No records/);
   assert.equal(element("kpi-installs").innerText, "9");
   assert.equal(state.totalInstalls, 9);
   // The daily Firebase signal remains independent of delayed Play installs.
@@ -93,6 +102,8 @@ test("the real dashboard renders pending installs, country rows and a working re
     { Date: "2026-10-25", Country: "US", "First Opens": 8, "Synced At": "2026-10-26T07:00:00Z" }
   ];
   vm.runInContext("loadDashboardData(raw)", context);
+  assert.equal(state.totalNet, 0);
+  assert.match(state.iosSummary, /No records/);
   assert.equal(element("kpi-installs").innerText, "Pending");
   assert.equal(element("kpi-first-opens").innerText, 4);
   assert.match(element("kpi-first-opens-through").innerText, /2026-10-25.*provisional/);

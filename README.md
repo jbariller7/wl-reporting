@@ -125,3 +125,9 @@ Reports automatically stop at yesterday to avoid comparing partial current-day M
 * Primary email lookup values are hashed, but provider `raw` payloads may still contain personal data. Restrict sheet sharing and do not treat the dashboard PIN as protection for a publicly readable sheet.
 * The script uses simple upsert logic to avoid duplicating rows when re‑ingesting overlapping data.
 * See the source code in `lib/etl.js` and the SQL schema under `lib/sql/` for details on the data model.
+
+## iOS reporting
+
+The iOS tab stores daily App Store Connect Summary Sales rows from 2026-12-15. Configure ASC_KEY_ID, ASC_ISSUER_ID, ASC_VENDOR_NUMBER and ASC_PRIVATE_KEY (PEM) as production function variables. Keep the private key out of source control. Optional ASC_APP_SKU and ASC_PRODUCTS (comma-separated in-app product IDs) restrict the vendor feed. The app ID defaults to 6780447024.
+
+The daily job at 16:15 UTC rechecks seven completed days. Use iOS App Store or Update ALL for longer backfills. Missing reports leave prior rows intact. Apple proceeds already reflect commission. Dashboard EUR figures use the existing monthly FX estimates and URSSAF adjustment. Downloads exclude updates and redownloads. Paid units include renewals and subtract refunds. Free trials do not count as purchases. Store country totals include organic traffic and cannot establish individual ad attribution.

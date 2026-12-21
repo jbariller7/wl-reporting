@@ -108,9 +108,9 @@
         <div id="dashboard-data-warning" class="hidden mb-6 rounded-lg border border-amber-300 bg-amber-50 px-4 py-3 text-sm font-medium text-amber-900"></div>
 
         <details id="steam-fx-details" class="mb-5 rounded-lg border border-gray-200 bg-white p-3 text-sm text-gray-700">
-            <summary class="cursor-pointer font-medium">Currency conversion: Steam, PayPal and Google Play · monthly rates · 0.5% FX fee</summary>
-            <p class="mt-2 text-xs">PayPal uses the sales month's 29th; Steam and Google Play use the following month's 29th. We use the preceding published business day when necessary and cap February at month-end. Current months and pending reference dates use the latest available rate provisionally. Non-EUR conversion includes a 0.5% fee; EUR amounts have no conversion fee. ECB rates are used, with CBC/ECB cross rates for Taiwan dollars. Platform fees and URSSAF remain separate; Stripe is unchanged.</p>
-            <div class="flex flex-wrap gap-3 mt-2"><label>Platform <select id="monthly-fx-platform" class="border rounded p-1" onchange="renderSteamExchangeRates(STEAM_FX_RATES)"><option value="steam">Steam</option><option value="paypal">PayPal</option><option value="google_play">Google Play</option></select></label><label>Currency <select id="monthly-fx-currency" class="border rounded p-1" onchange="renderSteamExchangeRates(STEAM_FX_RATES)"><option value="USD">USD</option></select></label></div>
+            <summary class="cursor-pointer font-medium">Currency conversion: Steam, PayPal, Google Play and iOS · monthly rates · 0.5% FX fee</summary>
+            <p class="mt-2 text-xs">PayPal uses the sales month's 29th; Steam, Google Play and iOS use the following month's 29th. We use the preceding published business day when necessary and cap February at month-end. Current months and pending reference dates use the latest available rate provisionally. Non-EUR conversion includes a 0.5% fee; EUR amounts have no conversion fee. ECB rates are used, with CBC/ECB cross rates for Taiwan dollars. Platform fees and URSSAF remain separate; Stripe is unchanged.</p>
+            <div class="flex flex-wrap gap-3 mt-2"><label>Platform <select id="monthly-fx-platform" class="border rounded p-1" onchange="renderSteamExchangeRates(STEAM_FX_RATES)"><option value="steam">Steam</option><option value="paypal">PayPal</option><option value="google_play">Google Play</option><option value="ios">iOS</option></select></label><label>Currency <select id="monthly-fx-currency" class="border rounded p-1" onchange="renderSteamExchangeRates(STEAM_FX_RATES)"><option value="USD">USD</option></select></label></div>
             <p id="monthly-fx-warning" class="text-amber-700 mt-2 text-xs"></p>
             <p id="steam-fx-status" class="mt-2 text-xs">Loading monthly rates…</p>
             <div class="overflow-x-auto mt-2"><table class="w-full text-xs text-left"><thead><tr><th class="p-1">Sales month</th><th class="p-1">Reference target</th><th class="p-1">Rate date</th><th class="p-1">EUR per currency unit after fee</th><th class="p-1">Status</th></tr></thead><tbody id="steam-fx-table"></tbody></table></div>
@@ -130,7 +130,7 @@
                 <div class="bg-white p-3 sm:p-4 rounded-lg shadow-sm border-l-4 border-green-400 flex flex-col justify-center">
                     <div class="text-[10px] sm:text-xs text-gray-500 font-medium uppercase">Net Revenue <span class="text-[9px] lowercase text-gray-400 font-normal hidden sm:inline">(-Tax/Fees)</span></div>
                     <div class="text-lg sm:text-xl font-bold text-gray-800 leading-tight" id="kpi-net">€0.00</div>
-                    <div class="text-[9px] sm:text-[10px] text-gray-400 font-medium mt-0.5" id="kpi-net-breakdown">Steam: €0 | Google Play: €0 | Stripe: €0 | PayPal: €0</div>
+                    <div class="text-[9px] sm:text-[10px] text-gray-400 font-medium mt-0.5" id="kpi-net-breakdown">Steam: €0 | iOS pending | Google Play: €0 | Stripe: €0 | PayPal: €0</div>
                 </div>
                 <div id="kpi-profit-card" class="bg-white p-3 sm:p-4 rounded-lg shadow-sm border-l-4 border-gray-300">
                     <div class="text-[10px] sm:text-xs text-gray-500 font-medium uppercase">Net Profit</div>
@@ -188,6 +188,8 @@
                                 <th class="p-2 sm:p-3 cursor-pointer text-right" onclick="sortDashTable('country', 'cps')">Cost / Sub ↕</th>
                                 <th class="p-2 sm:p-3 cursor-pointer text-right" onclick="sortDashTable('country', 'wishlists')">Steam WL ↕</th>
                                 <th class="p-2 sm:p-3 cursor-pointer text-right" onclick="sortDashTable('country', 'installs')">Android Installs ↕</th>
+                                <th class="p-2 sm:p-3 cursor-pointer text-right" onclick="sortDashTable('country', 'iosDownloads')">iOS downloads ↕</th>
+                                <th class="p-2 sm:p-3 cursor-pointer text-right" onclick="sortDashTable('country', 'iosSales')">iOS paid units ↕</th>
                                 <th class="p-2 sm:p-3 cursor-pointer text-right" onclick="sortDashTable('country', 'firstOpens')">Firebase First Opens ↕</th>
                                 <th class="p-2 sm:p-3 cursor-pointer text-right" onclick="sortDashTable('country', 'costPerWishlist')">Cost / WL ↕</th>
                                 <th class="p-2 sm:p-3 cursor-pointer text-right" onclick="sortDashTable('country', 'demoStarts')">Demo Starts ↕</th>
@@ -218,6 +220,8 @@
                                 <th class="p-2 sm:p-3 cursor-pointer text-right" onclick="sortDashTable('country', 'cps')">Cost / Sub ↕</th>
                                 <th class="p-2 sm:p-3 cursor-pointer text-right" onclick="sortDashTable('region', 'wishlists')">Steam WL ↕</th>
                                 <th class="p-2 sm:p-3 cursor-pointer text-right" onclick="sortDashTable('region', 'installs')">Android Installs ↕</th>
+                                <th class="p-2 sm:p-3 cursor-pointer text-right" onclick="sortDashTable('region', 'iosDownloads')">iOS downloads ↕</th>
+                                <th class="p-2 sm:p-3 cursor-pointer text-right" onclick="sortDashTable('region', 'iosSales')">iOS paid units ↕</th>
                                 <th class="p-2 sm:p-3 cursor-pointer text-right" onclick="sortDashTable('region', 'firstOpens')">Firebase First Opens ↕</th>
                                 <th class="p-2 sm:p-3 cursor-pointer text-right" onclick="sortDashTable('region', 'costPerWishlist')">Cost / WL ↕</th>
                                 <th class="p-2 sm:p-3 cursor-pointer text-right" onclick="sortDashTable('country', 'demoStarts')">Demo Starts ↕</th>
@@ -418,7 +422,7 @@
             <h2 class="text-xl font-bold text-gray-800 mb-2">Day of Week Performance Matrix</h2>
             <div class="text-xs sm:text-sm text-gray-600 bg-gray-50 p-3 rounded border mb-6">
                 *Heatmap colors are calculated <strong>vertically</strong> (comparing all rows on the same day). This shows you which entity dominates on a given day of the week.<br>
-                *Note: Steam and Google Play purchases are organic/global and cannot be natively attributed to a specific Meta Ad Set, so Revenue/ROAS will pool into "Unattributed" in the Ad Set table.
+                *Note: Steam, Google Play and iOS purchases are organic/global and cannot be natively attributed to a specific Meta Ad Set, so Revenue/ROAS will pool into "Unattributed" in the Ad Set table.
             </div>
 
             <div class="bg-white p-0 sm:p-5 rounded-lg shadow-sm mb-8 overflow-hidden">
@@ -539,6 +543,8 @@
                     <label class="inline-flex items-center cursor-pointer bg-gray-50 px-2 py-1 rounded border hover:bg-gray-100 text-sm font-medium"><input type="checkbox" value="subs" class="mr-1.5 custom-metric-cb" onchange="renderCustomChart()"> Subscribers</label>
                     <label class="inline-flex items-center cursor-pointer bg-gray-50 px-2 py-1 rounded border hover:bg-gray-100 text-sm font-medium"><input type="checkbox" value="wishlistAdds" class="mr-1.5 custom-metric-cb" checked onchange="renderCustomChart()"> Steam Wishlist Adds</label>
                     <label class="inline-flex items-center cursor-pointer bg-gray-50 px-2 py-1 rounded border hover:bg-gray-100 text-sm font-medium"><input type="checkbox" value="firstOpens" class="mr-1.5 custom-metric-cb" checked onchange="renderCustomChart()"> Android First Opens</label>
+                    <label class="inline-flex items-center cursor-pointer bg-gray-50 px-2 py-1 rounded border hover:bg-gray-100 text-sm font-medium"><input type="checkbox" value="iosDownloads" class="mr-1.5 custom-metric-cb" onchange="renderCustomChart()"> iOS downloads</label>
+                    <label class="inline-flex items-center cursor-pointer bg-gray-50 px-2 py-1 rounded border hover:bg-gray-100 text-sm font-medium"><input type="checkbox" value="iosSales" class="mr-1.5 custom-metric-cb" onchange="renderCustomChart()"> iOS paid units</label>
                     <label class="inline-flex items-center cursor-pointer bg-gray-50 px-2 py-1 rounded border hover:bg-gray-100 text-sm font-medium"><input type="checkbox" value="costPerWishlist" class="mr-1.5 custom-metric-cb" onchange="renderCustomChart()"> Cost/Wishlist</label>
                     <label class="inline-flex items-center cursor-pointer bg-gray-50 px-2 py-1 rounded border hover:bg-gray-100 text-sm font-medium"><input type="checkbox" value="totalLeads" class="mr-1.5 custom-metric-cb" onchange="renderCustomChart()"> Total Leads</label>
                     <label class="inline-flex items-center cursor-pointer bg-gray-50 px-2 py-1 rounded border hover:bg-gray-100 text-sm font-medium"><input type="checkbox" value="costPerLead" class="mr-1.5 custom-metric-cb" onchange="renderCustomChart()"> Cost/Lead</label>
@@ -639,6 +645,7 @@
                     <button onclick="triggerUpdate('fetch-tiktok')" class="bg-black text-white py-2 rounded hover:bg-gray-800 transition">TikTok Ads</button>
                     <button onclick="triggerUpdate('fetch-mailerlite')" class="bg-green-600 text-white py-2 rounded hover:bg-green-700 transition">MailerLite</button>
                     <button onclick="triggerUpdate('fetch-steam-sales')" class="bg-gray-600 text-white py-2 rounded hover:bg-gray-700 transition">Steam</button>
+                    <button onclick="triggerUpdate('fetch-ios')" class="bg-slate-800 text-white py-2 rounded hover:bg-slate-900 transition">iOS App Store</button>
                     <button onclick="triggerUpdate('fetch-google-play')" class="bg-emerald-600 text-white py-2 rounded hover:bg-emerald-700 transition">Google Play</button>
                     <button onclick="triggerUpdate('fetch-google-play-installs')" class="bg-emerald-700 text-white py-2 rounded hover:bg-emerald-800 transition">Android Installs</button>
                     <button onclick="triggerUpdate('fetch-firebase-installs')" class="bg-emerald-600 text-white py-2 rounded hover:bg-emerald-700 transition">Firebase First Opens</button>
@@ -773,15 +780,16 @@
                     return data;
                 } catch (error) {
                     console.warn(`Dashboard source API unavailable (${error.message}); using direct sheet exports.`);
-                    const [steam, googlePlay, installs, mailerlite] = await Promise.all([
+                    const [steam, googlePlay, installs, mailerlite, ios] = await Promise.all([
                         fetchExportSheet('1605998113'),
                         fetchExportSheet('270734933'),
                         fetchExportSheet('1019591661'),
-                        fetchExportSheet('1828017678')
+                        fetchExportSheet('1828017678'),
+                        fetchExportSheet('1212163128').catch(() => [])
                     ]);
                     return {
                         steam,
-                        googlePlay,
+                        googlePlay, ios,
                         installs,
                         mailerlite,
                         fallbackReason: `The live dashboard data API failed (${error.message}). Subscriber totals are from the lightweight fallback tab and may be incomplete.`
@@ -816,7 +824,7 @@
                 dataWarning.classList.add('hidden');
             }
             const { steam, googlePlay, installs, mailerlite } = dashboardSources;
-            GLOBAL_RAW_DATA = { meta, steam, steamWishlist, steamFx, googlePlay, installs, firebase: dashboardSources.firebase || [], stripe, paypal, mailerlite, telemetry };
+            GLOBAL_RAW_DATA = { meta, steam, steamWishlist, steamFx, googlePlay, ios: dashboardSources.ios || [], installs, firebase: dashboardSources.firebase || [], stripe, paypal, mailerlite, telemetry };
             return GLOBAL_RAW_DATA;
         }
 
@@ -840,6 +848,16 @@
                 return 0; 
             }
             return amount * rate; 
+        }
+
+        function forEachIOSRevenue(raw, callback) {
+            for (const row of raw.ios || []) {
+                const amount = Number(row.net_proceeds);
+                const units = Number(row.paid_units);
+                if (!Number.isFinite(amount) || (!amount && !units)) continue;
+                const net = amount ? monthlyPlatformEur(amount, row.proceeds_currency, row.date, 'ios') * (1 - TAX_RATE) : 0;
+                callback(row.date, net, row.country, units);
+            }
         }
 
         function forEachGooglePlayRevenue(raw, callback) {
@@ -1301,6 +1319,7 @@ let globalDashboardState = {};
             raw.meta.forEach(r => addOpts(r.country));
             raw.steam.forEach(r => addOpts(r.country));
             (raw.steamWishlist || []).forEach(r => addOpts(r.country));
+            (raw.ios || []).forEach(r => addOpts(r.country));
             (raw.googlePlay || []).forEach(r => addOpts(r.country));
             (raw.installs || []).forEach(r => addOpts(r.Country === 'UK' ? 'GB' : r.Country));
             (raw.firebase || []).forEach(r => addOpts(r.Country));
@@ -1327,7 +1346,7 @@ let globalDashboardState = {};
         let dashSort = { country: { col: 'roas', desc: true }, region: { col: 'roas', desc: true } };
 
         function loadDashboardData(raw) {
-            let totalSpend = 0, totalNet = 0, totalSteamNet = 0, totalGooglePlayNet = 0, totalStripeNet = 0, totalPaypalNet = 0, totalSubs = 0, totalWishlistAdds = 0, totalInstalls = 0, totalFirstOpens = 0, totalImp = 0, totalClicks = 0, totalDemoStarts = 0, totalDemoFinishes = 0;
+            let totalSpend = 0, totalNet = 0, totalSteamNet = 0, totalGooglePlayNet = 0, totalIOSNet = 0, iosSales = 0, iosDownloads = 0, iosCovered = false, totalStripeNet = 0, totalPaypalNet = 0, totalSubs = 0, totalWishlistAdds = 0, totalInstalls = 0, totalFirstOpens = 0, totalImp = 0, totalClicks = 0, totalDemoStarts = 0, totalDemoFinishes = 0;
             const dailyData = {}; 
             const countryAgg = {}; 
             const regionAgg = {};
@@ -1362,10 +1381,13 @@ regs.forEach(reg => {
     regionAgg[reg][metric] = (regionAgg[reg][metric] || 0) + val;
 });
                     
-                  if (metric === 'spend') totalSpend += val;
+                  if (metric === 'iosSales') { iosSales += val; iosCovered = true; }
+                    if (metric === 'iosDownloads') iosDownloads += val;
+                    if (metric === 'spend') totalSpend += val;
                     if (metric === 'net') {
                         totalNet += val;
                         if (source === 'steam') totalSteamNet += val;
+                        else if (source === 'ios') totalIOSNet += val;
                         else if (source === 'google_play') totalGooglePlayNet += val;
                         else if (source === 'stripe') totalStripeNet += val;
                         else if (source === 'paypal') totalPaypalNet += val;
@@ -1394,6 +1416,7 @@ regs.forEach(reg => {
             (raw.firebase || []).forEach(r => addMetric(r.Date, 'firstOpens', Number(r['First Opens'] || 0), r.Country, 'firebase'));
             raw.steam.forEach(r => addMetric(r.date, 'net', steamNetEur(r), r.country, 'steam'));
             forEachGooglePlayRevenue(raw, (date, net, country) => addMetric(date, 'net', net, country, 'google_play'));
+            forEachIOSRevenue(raw, (date, net, country) => addMetric(date, 'net', net, country, 'ios'));
             raw.stripe.forEach(r => {
                 if (r.status !== 'unpaid') {
                     let stripeNetEur = 0;
@@ -1425,9 +1448,18 @@ regs.forEach(reg => {
                 });
             }
 
+            for (const r of raw.ios || []) {
+                addMetric(r.date, 'iosSales', Number(r.paid_units || 0), r.country, 'ios');
+                addMetric(r.date, 'iosDownloads', Number(r.downloads || 0), r.country, 'ios');
+            }
+            const iosLatest = latestDataDate(raw.ios, 'date');
+            globalDashboardState.iosSummary = iosCovered
+                ? `€${totalIOSNet.toFixed(2)} · ${iosSales} net paid units · ${iosDownloads} downloads`
+                : 'No records in selection';
+            globalDashboardState.iosSummary += iosLatest ? ` (latest report ${iosLatest})` : ' (awaiting Apple data)';
             document.getElementById('kpi-spend').innerText = `€${totalSpend.toFixed(2)}`;
             document.getElementById('kpi-net').innerText = `€${totalNet.toFixed(2)}`;
-            document.getElementById('kpi-net-breakdown').innerText = `Steam: €${totalSteamNet.toFixed(2)} | Google Play: €${totalGooglePlayNet.toFixed(2)} | Stripe: €${totalStripeNet.toFixed(2)} | PayPal: €${totalPaypalNet.toFixed(2)}`;
+            document.getElementById('kpi-net-breakdown').innerText = `Steam: €${totalSteamNet.toFixed(2)} | Google Play: €${totalGooglePlayNet.toFixed(2)} | iOS: ${globalDashboardState.iosSummary} | Stripe: €${totalStripeNet.toFixed(2)} | PayPal: €${totalPaypalNet.toFixed(2)}`;
             
             const netProfit = totalNet - totalSpend;
             document.getElementById('kpi-profit').innerText = `€${netProfit.toFixed(2)}`;
@@ -1494,10 +1526,10 @@ regs.forEach(reg => {
                 return c;
             };
 
-           dashCountryData = Object.values(countryAgg).map(calcMetrics).filter(c => c.spend > 0 || c.net > 0 || c.subs > 0 || c.wishlists > 0 || c.installs > 0 || c.firstOpens > 0 || c.demoStarts > 0);
-            dashRegionData = Object.values(regionAgg).map(calcMetrics).filter(c => c.spend > 0 || c.net > 0 || c.subs > 0 || c.wishlists > 0 || c.installs > 0 || c.firstOpens > 0 || c.demoStarts > 0);
+           dashCountryData = Object.values(countryAgg).map(calcMetrics).filter(c => c.spend > 0 || c.net > 0 || c.subs > 0 || c.wishlists > 0 || c.iosDownloads > 0 || c.iosSales || c.installs > 0 || c.firstOpens > 0 || c.demoStarts > 0);
+            dashRegionData = Object.values(regionAgg).map(calcMetrics).filter(c => c.spend > 0 || c.net > 0 || c.subs > 0 || c.wishlists > 0 || c.iosDownloads > 0 || c.iosSales || c.installs > 0 || c.firstOpens > 0 || c.demoStarts > 0);
             
-            window.globalDashMetrics = calcMetrics({ spend: totalSpend, net: totalNet, subs: totalSubs, wishlists: totalWishlistAdds, installs: totalInstalls, firstOpens: totalFirstOpens, imp: totalImp, clicks: totalClicks, demoStarts: totalDemoStarts, demoFinishes: totalDemoFinishes });
+            window.globalDashMetrics = calcMetrics({ spend: totalSpend, net: totalNet, subs: totalSubs, wishlists: totalWishlistAdds, installs: totalInstalls, iosSales: iosCovered ? iosSales : null, iosDownloads: iosCovered ? iosDownloads : null, firstOpens: totalFirstOpens, imp: totalImp, clicks: totalClicks, demoStarts: totalDemoStarts, demoFinishes: totalDemoFinishes });
             
             renderDashTables();
 
@@ -1563,6 +1595,7 @@ regs.forEach(reg => {
                             <td class="p-2 sm:p-3 text-right">€${g.cps.toFixed(2)}</td>
                             <td class="p-2 sm:p-3 text-right text-teal-700">${g.wishlists || 0}</td>
                             <td class="p-2 sm:p-3 text-right text-emerald-700">${WLGooglePlay.formatInstalls(g.installs, globalDashboardState.installCoverage)}</td>
+<td class="p-2 text-right text-indigo-700">${g.iosDownloads ?? "—"}</td><td class="p-2 text-right text-indigo-700">${g.iosSales ?? "—"}</td>
                             <td class="p-2 sm:p-3 text-right text-emerald-700">${globalDashboardState.hasFirebase ? (g.firstOpens || 0) : '—'}</td>
                             <td class="p-2 sm:p-3 text-right text-teal-800">${g.wishlists > 0 ? `€${g.costPerWishlist.toFixed(2)}` : '-'}</td>
                             <td class="p-2 sm:p-3 text-right text-purple-600">${g.demoStarts || 0}</td>
@@ -1584,6 +1617,7 @@ regs.forEach(reg => {
                         <td class="p-2 sm:p-3 text-right text-gray-800 font-medium" style="background-color: ${c.subs > 0 ? getRankColor(c.cps, sCps, false) : 'transparent'}">€${c.cps.toFixed(2)}</td>
                         <td class="p-2 sm:p-3 text-right text-teal-700 font-bold">${c.wishlists || 0}</td>
                         <td class="p-2 sm:p-3 text-right text-emerald-700 font-bold">${WLGooglePlay.formatInstalls(c.installs, globalDashboardState.installCoverage)}</td>
+<td class="p-2 text-right text-indigo-700">${c.iosDownloads ?? "—"}</td><td class="p-2 text-right text-indigo-700">${c.iosSales ?? "—"}</td>
                         <td class="p-2 sm:p-3 text-right text-emerald-700 font-bold">${globalDashboardState.hasFirebase ? (c.firstOpens || 0) : '—'}</td>
                         <td class="p-2 sm:p-3 text-right text-teal-800 font-medium">${c.wishlists > 0 ? `€${c.costPerWishlist.toFixed(2)}` : '-'}</td>
                         <td class="p-2 sm:p-3 text-right text-purple-600 font-bold">${c.demoStarts}</td>
@@ -1694,6 +1728,7 @@ regs.forEach(reg => {
             raw.mailerlite.forEach(r => addMetric(r.created_at, 'subs', 1, r.country, null));
             raw.steam.forEach(r => addMetric(r.date, 'net', steamNetEur(r), r.country, null));
             forEachGooglePlayRevenue(raw, (date, net, country) => addMetric(date, 'net', net, country, null));
+            forEachIOSRevenue(raw, (date, net, country) => addMetric(date, 'net', net, country, null));
             raw.stripe.forEach(r => {
                 if (r.status !== 'unpaid') {
                     let stripeNetEur = 0;
@@ -1897,6 +1932,7 @@ regs.forEach(reg => {
             raw.mailerlite.forEach(r => addMetric(r.created_at, 'subs', 1, r.country));
             raw.steam.forEach(r => addMetric(r.date, 'net', steamNetEur(r), r.country));
             forEachGooglePlayRevenue(raw, (date, net, country) => addMetric(date, 'net', net, country));
+            forEachIOSRevenue(raw, (date, net, country) => addMetric(date, 'net', net, country));
             raw.stripe.forEach(r => {
                 if (r.status !== 'unpaid') {
                     let stripeNetEur = 0;
@@ -2006,6 +2042,7 @@ let isFilteredIn = false;
             });
             raw.steam.forEach(r => addMetric(r.date, 'net', steamNetEur(r), r.country, null));
             forEachGooglePlayRevenue(raw, (date, net, country) => addMetric(date, 'net', net, country, null));
+            forEachIOSRevenue(raw, (date, net, country) => addMetric(date, 'net', net, country, null));
             raw.stripe.forEach(r => {
                 if (r.status !== 'unpaid') {
                     let stripeNetEur = 0;
@@ -2066,7 +2103,7 @@ function loadEvolutionData(raw) {
             const allDates = new Set();
 
             const initDay = (obj, d) => {
-                if (!obj[d]) obj[d] = { spend: 0, net: 0, subs: 0, wishlistAdds: 0, firstOpens: 0, imp: 0, clicks: 0, demoStarts: 0, demoFinishes: 0 };
+                if (!obj[d]) obj[d] = { spend: 0, net: 0, subs: 0, wishlistAdds: 0, iosSales: 0, iosDownloads: 0, firstOpens: 0, imp: 0, clicks: 0, demoStarts: 0, demoFinishes: 0 };
             };
 
             const addMetric = (date, metric, val, countryCode) => {
@@ -2111,8 +2148,13 @@ function loadEvolutionData(raw) {
             raw.mailerlite.forEach(r => addMetric(r.created_at, 'subs', 1, r.country));
             (raw.steamWishlist || []).forEach(r => addMetric(r.date, 'wishlistAdds', parseInt(r.wishlist_adds || 0), r.country));
             (raw.firebase || []).forEach(r => addMetric(r.Date, 'firstOpens', Number(r['First Opens'] || 0), r.Country));
+            for (const r of raw.ios || []) {
+                addMetric(r.date, 'iosSales', Number(r.paid_units), r.country);
+                addMetric(r.date, 'iosDownloads', Number(r.downloads), r.country);
+            }
             raw.steam.forEach(r => addMetric(r.date, 'net', steamNetEur(r), r.country));
             forEachGooglePlayRevenue(raw, (date, net, country) => addMetric(date, 'net', net, country));
+            forEachIOSRevenue(raw, (date, net, country) => addMetric(date, 'net', net, country));
             raw.stripe.forEach(r => {
                 if (r.status !== 'unpaid') {
                     let stripeNetEur = 0;
@@ -2142,7 +2184,7 @@ function loadEvolutionData(raw) {
             let sortedDates = Array.from(allDates).sort();
 
             const getMetrics = (dataObj, date) => {
-                const day = dataObj[date] || { spend: 0, net: 0, subs: 0, wishlistAdds: 0, firstOpens: 0, imp: 0, clicks: 0, demoStarts: 0, demoFinishes: 0 };
+                const day = dataObj[date] || { spend: 0, net: 0, subs: 0, wishlistAdds: 0, iosSales: 0, iosDownloads: 0, firstOpens: 0, imp: 0, clicks: 0, demoStarts: 0, demoFinishes: 0 };
                 const roas = day.spend > 0 ? day.net / day.spend : 0;
                 const totalLeads = (day.subs || 0) + (day.wishlistAdds || 0);
                 return {
@@ -2151,7 +2193,7 @@ function loadEvolutionData(raw) {
                     profit: day.net - day.spend,
                     subs: day.subs,
                     wishlistAdds: day.wishlistAdds || 0,
-                    firstOpens: day.firstOpens || 0,
+                    iosSales: day.iosSales, iosDownloads: day.iosDownloads, firstOpens: day.firstOpens || 0,
                     totalLeads,
                     demoStarts: day.demoStarts || 0,
                     roas: roas,
@@ -2231,7 +2273,7 @@ function loadEvolutionData(raw) {
                 profit: mapData('profit', false),
                 subs: mapData('subs', false),
                 wishlistAdds: mapData('wishlistAdds', false),
-                firstOpens: mapData('firstOpens', false),
+                iosSales: mapData('iosSales', false), iosDownloads: mapData('iosDownloads', false), firstOpens: mapData('firstOpens', false),
                 costPerWishlist: mapData('costPerWishlist', false),
                 totalLeads: mapData('totalLeads', false),
                 costPerLead: mapData('costPerLead', false),
@@ -2307,7 +2349,7 @@ function renderCustomChart() {
                 spend: 'Ad Spend', roas: 'ROAS', inv_roas: 'Inverted ROAS', 
                 cps: 'Cost/Sub', cpc: 'CPC', cpm: 'CPM', net: 'Net Rev', profit: 'Net Profit', subs: 'Subscribers',
                 wishlistAdds: 'Steam Wishlist Adds', costPerWishlist: 'Cost/Wishlist',
-                firstOpens: 'Android First Opens',
+                iosSales: 'iOS paid units', iosDownloads: 'iOS downloads', firstOpens: 'Android First Opens',
                 totalLeads: 'Total Leads', costPerLead: 'Cost/Lead',
                 demoStarts: 'Demo Starts', costPerDemo: 'Cost/Demo'
             };
@@ -2315,7 +2357,7 @@ function renderCustomChart() {
                 spend: '#f87171', roas: '#a855f7', inv_roas: '#ec4899', 
                 cps: '#eab308', cpc: '#10b981', cpm: '#3b82f6', net: '#4ade80', profit: '#14b8a6', subs: '#0ea5e9',
                 wishlistAdds: '#0d9488', costPerWishlist: '#115e59',
-                firstOpens: '#059669',
+                iosSales: '#7c3aed', iosDownloads: '#2563eb', firstOpens: '#059669',
                 totalLeads: '#f59e0b', costPerLead: '#b45309',
                 demoStarts: '#8b5cf6', costPerDemo: '#f97316'
             };
@@ -2363,7 +2405,7 @@ const datasets = selectedMetrics.map(key => {
                                     
                                     // Format the tooltip string cleanly
                                     let formattedVal = rawVal.toFixed(2);
-                                    const isCount = ['subs', 'demoStarts', 'wishlistAdds', 'firstOpens', 'totalLeads'].includes(key);
+                                    const isCount = ['subs', 'demoStarts', 'wishlistAdds', 'firstOpens', 'iosSales', 'iosDownloads', 'totalLeads'].includes(key);
                                     if (isCount) formattedVal = Math.round(rawVal);
                                     if (key === 'roas' || key === 'inv_roas') formattedVal += 'x';
                                     else if (!isCount) formattedVal = '€' + formattedVal;
@@ -2460,7 +2502,7 @@ const datasets = selectedMetrics.map(key => {
             let output = `## WonderLang Ad Spend & Revenue Analysis\n\nSteam wishlist adds and eligible MailerLite subscribers form Total Leads. These are country-level commercial-intent signals and are not directly attributed to Meta ad sets.\n\n### Dashboard Filter State\n- **Date Range:** ${globalDashboardState.startDate} to ${globalDashboardState.endDate}\n- **Excluded Dates:** ${exDates}\n- **Excluded Ad Sets:** ${exAds}\n- **Country Filter:** ${globalDashboardState.filterSelection}\n\n### Top-Level KPIs\n- **Total Ad Spend:** €${globalDashboardState.totalSpend.toFixed(2)}\n- **Total Net Revenue:** €${globalDashboardState.totalNet.toFixed(2)}\n- **Net Profit:** €${globalDashboardState.netProfit.toFixed(2)}\n- **New Subscribers:** ${globalDashboardState.totalSubs}\n- **Cost per Sub:** €${cps}\n- **Steam Wishlist Adds:** ${totalWishlistAdds}\n- **Cost per Steam Wishlist Add:** €${costPerWishlist.toFixed(2)}\n- **Total Leads:** ${totalLeads}\n- **Cost per Lead:** €${costPerLead.toFixed(2)}\n- **ROAS:** ${roas}x\n- **Global CPM:** €${globalCpm.toFixed(2)}\n- **Global CPC:** €${globalCpc.toFixed(2)}\n\n### Regional Performance Breakdown\n| Country | Region | Ad Spend (€) | Net Rev (€) | Subs | Cost/Sub (€) | Steam WL Adds | Cost/WL (€) | Total Leads | Cost/Lead (€) | ROAS (x) | CPM (€) | CPC (€) |\n|---------|--------|--------------|-------------|------|--------------|---------------|-------------|-------------|---------------|----------|---------|---------|\n`;
             dashCountryData.forEach(c => output += `| ${c.sortName} | ${c.region || ''} | ${c.spend.toFixed(2)} | ${c.net.toFixed(2)} | ${c.subs} | ${c.subs > 0 ? c.cps.toFixed(2) : '-'} | ${c.wishlists || 0} | ${c.wishlists > 0 ? c.costPerWishlist.toFixed(2) : '-'} | ${c.totalLeads || 0} | ${c.totalLeads > 0 ? c.costPerLead.toFixed(2) : '-'} | ${c.roas.toFixed(2)} | ${c.cpm.toFixed(2)} | ${c.cpc.toFixed(2)} |\n`);
             const coverage = globalDashboardState.installCoverage;
-            output += `\n### Google Play Android User Installs\n- **Total in selected dates and countries:** ${WLGooglePlay.formatInstalls(globalDashboardState.totalInstalls, coverage)}\n- **Report coverage:** ${coverage?.latestDate ? `through ${coverage.latestDate} (${coverage.status})` : 'unavailable'}\n- Play Console daily user installs are reported separately from Meta-attributed conversions.\n`;
+            output += `\n### iOS App Store\n${globalDashboardState.iosSummary}\n\n### Google Play Android User Installs\n- **Total in selected dates and countries:** ${WLGooglePlay.formatInstalls(globalDashboardState.totalInstalls, coverage)}\n- **Report coverage:** ${coverage?.latestDate ? `through ${coverage.latestDate} (${coverage.status})` : 'unavailable'}\n- Play Console daily user installs are reported separately from Meta-attributed conversions.\n`;
             if (coverage?.latestDate && ['pending', 'partial'].includes(coverage.status)) {
                 output += `- **Latest reported week, same countries and exclusions (${coverage.weekStart} to ${coverage.latestDate}):** ${coverage.weekInstalls} installs. This is a separate date window.\n`;
             }
@@ -2508,6 +2550,7 @@ const datasets = selectedMetrics.map(key => {
                 orders: parseFloat(row.net_units || row.units || 0)
             }));
             forEachGooglePlayRevenue(raw, (date, netRevenue, country, units) => push(date, country, { netRevenue, orders: units || 0 }));
+            forEachIOSRevenue(raw, (date, netRevenue, country, units) => push(date, country, { netRevenue, orders: units || 0 }));
             raw.stripe.forEach(row => {
                 if (row.status === 'unpaid') return;
                 let stripeNetEur = 0;
@@ -2586,6 +2629,7 @@ const datasets = selectedMetrics.map(key => {
                 dataFreshness: {
                     meta: latestDataDate(raw.meta, 'date'),
                     steam: latestDataDate(raw.steam, 'date'),
+                    ios: latestDataDate(raw.ios, "date"),
                     googlePlay: latestDataDate(raw.googlePlay, 'Order Charged Date'),
                     stripe: latestDataDate(raw.stripe, 'created_at')
                 }
@@ -2747,6 +2791,7 @@ let diagnosisDailyData = [];
             (raw.steamWishlist || []).forEach(r => addAllTime(r.date, 'wishlists', parseInt(r.wishlist_adds || 0), r.country));
             raw.steam.forEach(r => addAllTime(r.date, 'net', steamNetEur(r), r.country));
             forEachGooglePlayRevenue(raw, (date, net, country) => addAllTime(date, 'net', net, country));
+            forEachIOSRevenue(raw, (date, net, country) => addAllTime(date, 'net', net, country));
             raw.stripe.forEach(r => {
                 if (r.status !== 'unpaid') {
                     let stripeNetEur = 0;
@@ -2801,6 +2846,7 @@ let diagnosisDailyData = [];
             (raw.steamWishlist || []).forEach(r => addMetric(r.date, 'wishlists', parseInt(r.wishlist_adds || 0), r.country));
             raw.steam.forEach(r => addMetric(r.date, 'net', steamNetEur(r), r.country));
             forEachGooglePlayRevenue(raw, (date, net, country) => addMetric(date, 'net', net, country));
+            forEachIOSRevenue(raw, (date, net, country) => addMetric(date, 'net', net, country));
             raw.stripe.forEach(r => {
                 if (r.status !== 'unpaid') {
                     let stripeNetEur = 0;
@@ -3075,6 +3121,16 @@ let diagnosisDailyData = [];
         }
 
         async function runSingleSync(endpoint, payload, label, announceSuccess = true) {
+            if (endpoint === 'fetch-ios' && !payload.chunk) {
+                let rows = 0;
+                for (const chunk of WLDataSync.buildDateChunks(payload.since, payload.until, 4)) {
+                    if (chunk.until < '2026-12-15') continue;
+                    const result = await runSingleSync(endpoint, { ...chunk, chunk: true }, label);
+                    if (!result.ok) return { ok: rows > 0, rows };
+                    rows += result.rows;
+                }
+                return { ok: true, rows };
+            }
             const json = await requestSync(endpoint, payload);
             logSyncPayload(json);
             if (json.ok === false) {
@@ -3083,7 +3139,7 @@ let diagnosisDailyData = [];
             }
             const rows = Number(json.rows || 0);
             if (json.complete === false || json.warnings?.length) {
-                logToConsole(`[${label}] COMPLETED WITH WARNINGS: ${rows} rows transferred; see missing-app details above.`, 'warning');
+                logToConsole(`[${label}] COMPLETED WITH WARNINGS: ${rows} rows transferred; see report details above.`, 'warning');
             } else if (announceSuccess) logToConsole(`[${label}] SUCCESS: Transferred ${rows} rows.`, 'success');
             return { ok: true, rows };
         }
@@ -3158,6 +3214,7 @@ let diagnosisDailyData = [];
                         ['fetch-mailerlite', 'MAILERLITE'],
                         ['fetch-steam-sales', 'STEAM'],
                         ['fetch-google-play', 'GOOGLE PLAY'],
+                        ['fetch-ios', 'iOS APP STORE'],
                         ['fetch-google-play-installs', 'ANDROID INSTALLS'],
                         ['fetch-firebase-installs', 'FIREBASE FIRST OPENS'],
                         ['fetch-telemetry', 'TELEMETRY']

@@ -23,7 +23,7 @@ function explorer(timeframe = 'daily') {
       excludeAdsets: [], excludedRanges: []
     },
     REGIONS: { FR: ['Europe'], DE: ['Europe'] },
-    isDateExcluded: (date, excluded) => excluded.includes(date), forEachGooglePlayRevenue() {},
+    isDateExcluded: (date, excluded) => excluded.includes(date), forEachGooglePlayRevenue() {}, forEachIOSRevenue() {},
     toEur: value => value, STEAM_CUT: 0.3, TAX_RATE: 0.125,
     raw: {
       meta: [], mailerlite: [], steamWishlist: [], steam: [], stripe: [], paypal: [], telemetry: [],
