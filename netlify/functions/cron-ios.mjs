@@ -7,6 +7,6 @@ export default async () => {
     untilUtc: new Date(now).toISOString()
   });
   console.log("iOS daily reports", result);
-  if (!result.ok && !result.msg.includes("not configured")) throw Error(result.msg);
+  if (!result.ok) throw Error(result.msg);
 };
 export const config = { schedule: "15 16 * * *" };

@@ -3,6 +3,17 @@ import assert from 'node:assert/strict';
 import {generateKeyPairSync} from 'node:crypto';
 import {gzipSync} from 'node:zlib';
 import {parseSales,syncIOS} from '../lib/ios.js';
+import runScheduledSync from '../netlify/functions/cron-ios.mjs';
+
+test('the scheduled job fails visibly when the Apple key is missing', async () => {
+ const saved = process.env.ASC_PRIVATE_KEY;
+ try {
+  delete process.env.ASC_PRIVATE_KEY;
+  await assert.rejects(runScheduledSync(), /not configured.*ASC_PRIVATE_KEY/);
+ } finally {
+  if (saved !== undefined) process.env.ASC_PRIVATE_KEY = saved;
+ }
+});
 
 const date='2026-12-15';
 const report=gzipSync([
