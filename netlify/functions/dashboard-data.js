@@ -1,3 +1,4 @@
+import { httpEndpoint } from "../../lib/http.js";
 import { getDoc, readSheetColumns } from "../../lib/db.js";
 import {
   dashboardSteamSales,
@@ -11,7 +12,7 @@ function cleanRows(rows) {
   return rows.map(({ __rowNumber, ...row }) => row);
 }
 
-export const handler = async (event) => {
+export default httpEndpoint(async (event) => {
   if (event.httpMethod !== "GET") return bad("Use GET");
 
   try {
@@ -100,4 +101,4 @@ export const handler = async (event) => {
   } catch (error) {
     return bad(`Dashboard data error: ${error.message}`, 500);
   }
-};
+});

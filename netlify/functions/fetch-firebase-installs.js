@@ -1,7 +1,8 @@
+import { httpEndpoint } from "../../lib/http.js";
 import { parseRange, ok, bad } from "../../lib/util.js";
 import { etlFirebaseInstalls } from "../../lib/firebase-installs.js";
 
-export const handler = async event => {
+export default httpEndpoint(async event => {
   if (event.httpMethod !== "POST") return bad("Use POST");
   try {
     const body = JSON.parse(event.body || "{}");
@@ -9,4 +10,4 @@ export const handler = async event => {
   } catch (error) {
     return bad(error.message);
   }
-};
+});

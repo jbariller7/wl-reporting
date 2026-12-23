@@ -1,8 +1,9 @@
+import { httpEndpoint } from "../../lib/http.js";
 import { ok, bad } from "../../lib/util.js";
 import { upsert } from "../../lib/db.js";
 import { parse } from "csv-parse/sync";
 
-export const handler = async (event) => {
+export default httpEndpoint(async (event) => {
   if (event.httpMethod !== "POST") return bad("Use POST");
 
   const body = event.body ? JSON.parse(event.body) : {};
@@ -36,4 +37,4 @@ export const handler = async (event) => {
   );
 
   return ok({ ok: true, rows: rows.length });
-};
+});

@@ -1,5 +1,6 @@
+import { httpEndpoint } from "../../lib/http.js";
 // netlify/functions/auth.js
-export const handler = async (event) => {
+export default httpEndpoint(async (event) => {
   if (event.httpMethod !== "POST") return { statusCode: 405, body: "Method Not Allowed" };
   
   try {
@@ -18,4 +19,4 @@ export const handler = async (event) => {
   } catch (e) {
     return { statusCode: 400, body: "Bad Request" };
   }
-};
+});

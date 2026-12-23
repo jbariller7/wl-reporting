@@ -1,9 +1,10 @@
+import { httpEndpoint } from "../../lib/http.js";
 import { syncIOS } from "../../lib/ios.js";
 import { parseRange, ok, bad } from "../../lib/util.js";
 import { etlStripe, etlMeta, etlTikTok, etlMailerLite, etlSteamData, etlGooglePlaySales, etlGooglePlayInstalls, etlTelemetry } from "../../lib/etl.js";
 import { etlFirebaseInstalls } from "../../lib/firebase-installs.js";
 
-export const handler = async (event) => {
+export default httpEndpoint(async (event) => {
   if (event.httpMethod !== "POST") return bad("Use POST");
   const body = event.body ? JSON.parse(event.body) : {};
   const range = parseRange({ since: body.since, until: body.until });
@@ -25,4 +26,4 @@ export const handler = async (event) => {
     if (s === "telemetry") results.telemetry = await etlTelemetry(range).catch(e => ({ ok: false, msg: e.message }));
   }
   return ok({ range, results });
-};
+});
