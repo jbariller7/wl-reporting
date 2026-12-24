@@ -1,7 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import fs from "node:fs";
-import { shouldRetryMetaStableFields } from "../lib/meta.js";
+import { metaPurchaseValue, shouldRetryMetaStableFields } from "../lib/meta.js";
 
 await import("../public/meta-optimizer.js");
 const { buildOptimizerReport, toMarkdown } = globalThis.WLMetaOptimizer;
@@ -75,7 +75,7 @@ test("dashboard does not fetch retired optimizer sheets or unused Meta columns",
 
   assert.doesNotMatch(html, /fetchSheet\('Meta_AdSets'/);
   assert.doesNotMatch(html, /fetchSheet\('Meta_Ads'/);
-  assert.match(html, /fetchSheet\('Meta', \['A', 'C', 'G', 'H', 'I', 'J'\]\)/);
+  assert.match(html, /fetchSheet\('Meta', \['A', 'C', 'G', 'H', 'I', 'J', 'K', 'L'\]\)/);
   assert.doesNotMatch(html, /fetchSheet\('Meta'\)/);
   assert.match(db, /'meta_adsets': 'Meta_AdSets'/);
   assert.match(db, /options\.updateExisting/);
@@ -87,4 +87,13 @@ test("dashboard does not fetch retired optimizer sheets or unused Meta columns",
 test("Meta stable-field fallback does not retry invalid date ranges", () => {
   assert.equal(shouldRetryMetaStableFields(new Error("(#100) For field 'insights': since must be less than or equal to until in time_range")), false);
   assert.equal(shouldRetryMetaStableFields(new Error("(#100) Tried accessing nonexisting field reach")), true);
+});
+
+test("purchase values are never summed across aliases or inferred from counts", () => {
+  const item = (action_type, value) => ({ action_type, value });
+  assert.equal(metaPurchaseValue([item("omni_purchase","49.85"),item("purchase","49.85")]),49.85);
+  assert.equal(metaPurchaseValue([item("offsite_conversion.fb_pixel_purchase","23.77")]),23.77);
+  assert.equal(metaPurchaseValue([item("purchase",0)]),0);
+  for(const missing of [undefined,[],[item("addon","1")],[item("purchase"," ")],[item("purchase","NaN")]])
+    assert.equal(metaPurchaseValue(missing),null);
 });

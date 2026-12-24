@@ -126,6 +126,8 @@
                 <div class="bg-white p-3 sm:p-4 rounded-lg shadow-sm border-l-4 border-red-400">
                     <div class="text-[10px] sm:text-xs text-gray-500 font-medium uppercase">Meta Ad Spend</div>
                     <div class="text-lg sm:text-xl font-bold text-gray-800" id="kpi-spend">€0.00</div>
+                    <div class="text-xs text-gray-600 mt-1" id="meta-value-summary"></div>
+                    <div class="text-xs text-amber-800 mt-1" id="meta-value-warning"></div>
                 </div>
                 <div class="bg-white p-3 sm:p-4 rounded-lg shadow-sm border-l-4 border-green-400 flex flex-col justify-center">
                     <div class="text-[10px] sm:text-xs text-gray-500 font-medium uppercase">Net Revenue <span class="text-[9px] lowercase text-gray-400 font-normal hidden sm:inline">(-Tax/Fees)</span></div>
@@ -801,7 +803,7 @@
                 // Only request fields consumed by the dashboard. In particular,
                 // Meta's large raw JSON payload and the Meta_Ads/Meta_AdSets tabs
                 // are intentionally not downloaded.
-                fetchSheet('Meta', ['A', 'C', 'G', 'H', 'I', 'J']),
+                fetchSheet('Meta', ['A', 'C', 'G', 'H', 'I', 'J', 'K', 'L']),
                 fetchSheet('Steam_Wishlist', ['A', 'C', 'F', 'G', 'H']),
                 fetchSheet('Stripe', ['B', 'C', 'D', 'E', 'M', 'O']),
                 fetchSheet('Paypal', ['A', 'C', 'D', 'E']),
@@ -1346,6 +1348,7 @@ let globalDashboardState = {};
         let dashSort = { country: { col: 'roas', desc: true }, region: { col: 'roas', desc: true } };
 
         function loadDashboardData(raw) {
+            let attributed = 0, attributedValue = 0, withoutPositiveValue = 0;
             let totalSpend = 0, totalNet = 0, totalSteamNet = 0, totalGooglePlayNet = 0, totalIOSNet = 0, iosSales = 0, iosDownloads = 0, iosCovered = false, totalStripeNet = 0, totalPaypalNet = 0, totalSubs = 0, totalWishlistAdds = 0, totalInstalls = 0, totalFirstOpens = 0, totalImp = 0, totalClicks = 0, totalDemoStarts = 0, totalDemoFinishes = 0;
             const dailyData = {}; 
             const countryAgg = {}; 
@@ -1393,6 +1396,9 @@ regs.forEach(reg => {
                         else if (source === 'paypal') totalPaypalNet += val;
                     }
                     if (metric === 'subs') totalSubs += val;
+                    if (metric === 'metaEvents') attributed += val;
+                    if (metric === 'metaValue') attributedValue += val;
+                    if (metric === 'metaUnvalued') withoutPositiveValue += val;
                     if (metric === 'wishlists') totalWishlistAdds += val;
                     if (metric === 'installs') totalInstalls += val;
                     if (metric === 'firstOpens') totalFirstOpens += val;
@@ -1408,6 +1414,13 @@ regs.forEach(reg => {
                     addMetric(r.date, 'spend', parseFloat(r.spend || 0), r.country, 'meta');
                     addMetric(r.date, 'imp', parseInt(r.impressions || 0), r.country, 'meta');
                     addMetric(r.date, 'clicks', parseInt(r.clicks || 0), r.country, 'meta');
+                    const count = Number(r.purchases);
+                    const amount = Number(r.purchase_value);
+                    if (count > 0) {
+                        addMetric(r.date, 'metaEvents', count, r.country);
+                        if (Number.isFinite(amount) && amount > 0) addMetric(r.date, 'metaValue', amount, r.country);
+                        else addMetric(r.date, 'metaUnvalued', count, r.country);
+                    }
                 }
             });
             raw.mailerlite.forEach(r => addMetric(r.created_at, 'subs', 1, r.country, 'mailerlite'));
@@ -1457,6 +1470,10 @@ regs.forEach(reg => {
                 ? `€${totalIOSNet.toFixed(2)} · ${iosSales} net paid units · ${iosDownloads} downloads`
                 : 'No records in selection';
             globalDashboardState.iosSummary += iosLatest ? ` (latest report ${iosLatest})` : ' (awaiting Apple data)';
+            document.getElementById('meta-value-summary').textContent = attributed
+                ? 'Meta purchases · ' + attributed + (attributedValue > 0 ? ' · €' + attributedValue.toFixed(2) + ' reported' : '') : '';
+            document.getElementById('meta-value-warning').textContent = withoutPositiveValue
+                ? withoutPositiveValue + ' in rows with zero or missing value' : '';
             document.getElementById('kpi-spend').innerText = `€${totalSpend.toFixed(2)}`;
             document.getElementById('kpi-net').innerText = `€${totalNet.toFixed(2)}`;
             document.getElementById('kpi-net-breakdown').innerText = `Steam: €${totalSteamNet.toFixed(2)} | Google Play: €${totalGooglePlayNet.toFixed(2)} | iOS: ${globalDashboardState.iosSummary} | Stripe: €${totalStripeNet.toFixed(2)} | PayPal: €${totalPaypalNet.toFixed(2)}`;
